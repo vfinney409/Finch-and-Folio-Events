@@ -1,3 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
+import { catalogSchema, webPageSchema } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
 import { InteriorPage } from "@/components/interior-page";
-export const metadata = { title: "Wedding & Event Services | Finch and Folio Events", description: "Explore wedding planning guidance, micro-wedding and custom officiant services, day-of coordination, and event support in Topeka and Northeast Kansas.", alternates: { canonical: "/services" } };
-export default function Page() { return <InteriorPage page="services" />; }
+export const metadata = pageMetadata("/services", "Topeka Wedding & Event Services and Prices | Finch and Folio", "Compare Topeka officiant packages from $175, custom ceremonies for $450, day-of coordination for $750, planning guidance for $150, and hourly event support.");
+export default function Page() { return <><StructuredData data={catalogSchema()} /><StructuredData data={{ "@context": "https://schema.org", ...webPageSchema("/services", "Wedding and event services in Topeka") }} /><InteriorPage page="services" /></>; }

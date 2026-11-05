@@ -6,14 +6,14 @@
 | --- | --- |
 | Business name | Finch and Folio Events |
 | Footer name | Finch and Folio Events, LLC |
-| Requested website address | `https://www.finchandfolioevents.com` |
+| Preferred website address | `https://www.finchandfolioevents.com` |
 | Business email | `victoria.finney91@gmail.com` |
 | Business phone | `785-260-0497` |
 | Existing Instagram account | `@lovebirdweddingsbyvfinney` |
 | GitHub repository supplied by the owner | `vfinney409/Finch-and-Folio-Events` |
 | Existing Sites project | `appgprj_6a95944f5ff481919602aef686daffe3` |
 
-The source retains the existing Sites project identity. At the time of this update, Sites reported the live URL as `https://www.lovebirdbyvfinney.com`. Updating the URL in the source does not connect the new domain or change DNS. The requested Finch and Folio domain must be connected to the existing hosting before its canonical URLs and inquiry confirmation redirects can work there.
+The source retains the existing Sites project identity. Both Finch and Folio hostnames are connected with active SSL. The preferred public website uses `www`; the new apex redirects to the corresponding page on that preferred domain. The former Love Bird domain still serves the old site through its existing hosting route and needs the Cloudflare edge redirect described in [domain-setup/REDIRECT-OLD-DOMAIN.md](domain-setup/REDIRECT-OLD-DOMAIN.md).
 
 The existing email, phone number, and Instagram account are retained because replacement contact information was not supplied.
 
@@ -59,7 +59,7 @@ For local development, run `npm ci` followed by `npm run dev` from the project f
 4. Connect and verify `www.finchandfolioevents.com` on the hosting service.
 5. Check the services, FAQ, contact-service selections, mobile navigation, favicon, sharing image, sitemap, and inquiry confirmation flow on the deployed domain.
 
-The source includes a homepage business/service catalog and FAQ structured data, canonical metadata, `robots.txt`, and a sitemap. Submit the new domain's sitemap in the owner's Search Console after domain verification.
+The source includes business and service structured data, four detailed service guides, page-specific canonical/sharing metadata, crawler access, and a 12-page sitemap. [SEO-LAUNCH-CHECKLIST.md](SEO-LAUNCH-CHECKLIST.md) contains the remaining search-account steps, business-profile copy, and IndexNow instructions. Submit the sitemap in the owner's Search Console after domain verification.
 
 No deployment or email delivery should be assumed from a local source update alone.
 

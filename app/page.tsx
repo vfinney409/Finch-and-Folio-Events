@@ -1,56 +1,22 @@
+import { StructuredData } from "@/components/structured-data";
+import { webPageSchema } from "@/lib/seo";
 import { ArrowDownRight, ArrowRight, CalendarHeart, HeartHandshake } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { business, contact, eventServices, services } from "./site-content";
+import { business } from "./site-content";
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${business.website}/#business`,
-  name: business.name,
-  legalName: business.legalName,
-  url: `${business.website}/`,
-  logo: `${business.website}${business.logo}`,
-  image: `${business.website}/og.png`,
-  description: "Wedding planning guidance, officiant services, day-of coordination, and event support in Topeka and Northeast Kansas.",
-  email: contact.email,
-  telephone: contact.phoneHref,
-  priceRange: "$$",
-  areaServed: ["Topeka", "Shawnee County", "Northeast Kansas"],
-  sameAs: [contact.instagramUrl],
-  serviceType: [...services.map((service) => service.category), eventServices.name],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Wedding and event services",
-    itemListElement: [
-      ...services.map((service) => ({
-        "@type": "Offer",
-        price: service.amount,
-        priceCurrency: "USD",
-        url: `${business.website}/services#${service.id}`,
-        itemOffered: { "@type": "Service", name: `${service.title} — ${service.category}`, description: service.description },
-      })),
-      {
-        "@type": "Offer",
-        url: `${business.website}/services#${eventServices.id}`,
-        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: eventServices.startingHourlyRate, priceCurrency: "USD", unitText: "hour" },
-        itemOffered: { "@type": "Service", name: eventServices.name, description: `${eventServices.priceLabel}. ${eventServices.description}` },
-      },
-    ],
-  },
-};
 
 export default function Home() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <StructuredData data={{ "@context": "https://schema.org", ...webPageSchema("/", "Topeka wedding coordinator and officiant") }} />
       <SiteHeader />
       <section className="hero" id="top">
         <div className="hero-copy">
           <p className="eyebrow">TOPEKA, KANSAS · WEDDING + EVENT SERVICES</p>
           <h1>Be present.<br /><em>I’ll handle</em><br />the details.</h1>
-          <p className="hero-intro">Thoughtful support for your wedding or event, so you can feel calm, confident, and fully present.</p>
+          <p className="hero-intro">Wedding officiant services, day-of coordination, and planning guidance in Topeka and Northeast Kansas. Thoughtful support so you can feel calm, confident, and fully present.</p>
           <div className="hero-actions">
             <Button asChild size="lg"><a href="/services">Explore services <ArrowDownRight /></a></Button>
             <a className="text-link" href="/about">Meet Vicky <ArrowRight /></a>
@@ -70,12 +36,12 @@ export default function Home() {
           <p className="eyebrow">STEADY SUPPORT, THOUGHTFULLY DONE</p>
           <h2>More room to feel the day.</h2>
           <p>Choose planning guidance, a ceremony that reflects your story, day-of coordination, or support for your next event.</p>
-          <a className="text-link" href="/services">Explore all services <ArrowRight /></a>
+          <a className="text-link" href="/services">Explore all services <ArrowRight /></a><p><a className="text-link" href="/services/day-of-wedding-coordination-topeka">Explore day-of wedding coordination <ArrowRight /></a></p>
         </div>
         <div className="home-service-cards">
-          <a className="home-service-card" href="/services#the-first-chapter"><span>01</span><CalendarHeart /><h3>The First Chapter</h3><p>A roadmap, budget, timeline, and local vendor resources for couples planning their own wedding.</p><b>Explore planning guidance <ArrowRight /></b></a>
-          <a className="home-service-card" href="/services#the-heart-of-the-story"><span>02</span><HeartHandshake /><h3>Your ceremony. Your story.</h3><p>Micro-wedding and custom officiant services, with coordination available on its own or together.</p><b>Explore wedding services <ArrowRight /></b></a>
-          <a className="home-service-card" href="/services#event-services"><span>03</span><CalendarHeart /><h3>Event Services</h3><p>Flexible planning and coordination for local private events. Starting at $40 per hour with a three-hour minimum.</p><b>Plan your next gathering <ArrowRight /></b></a>
+          <a className="home-service-card" href="/services/wedding-planning-guidance-topeka"><span>01</span><CalendarHeart /><h3>The First Chapter</h3><p>A roadmap, budget, timeline, and local vendor resources for couples planning their own wedding.</p><b>Explore planning guidance <ArrowRight /></b></a>
+          <a className="home-service-card" href="/services/wedding-officiant-topeka"><span>02</span><HeartHandshake /><h3>Your ceremony. Your story.</h3><p>Micro-wedding and custom officiant services, with coordination available on its own or together.</p><b>Explore wedding services <ArrowRight /></b></a>
+          <a className="home-service-card" href="/services/event-coordination-topeka"><span>03</span><CalendarHeart /><h3>Event Services</h3><p>Flexible planning and coordination for local private events. Starting at $40 per hour with a three-hour minimum.</p><b>Plan your next gathering <ArrowRight /></b></a>
         </div>
       </section>
 

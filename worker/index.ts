@@ -29,6 +29,15 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Consolidate the public domain variants and the former business domain.
+    // Internal Sites hosts and localhost remain available for hosting and checks.
+    const publicHosts = ["finchandfolioevents.com", "www.finchandfolioevents.com", "lovebirdbyvfinney.com", "www.lovebirdbyvfinney.com"];
+    if (publicHosts.includes(url.hostname) && (url.hostname !== "www.finchandfolioevents.com" || url.protocol !== "https:")) {
+      url.hostname = "www.finchandfolioevents.com";
+      url.protocol = "https:";
+      return Response.redirect(url.href, 308);
+    }
+
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {

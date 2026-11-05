@@ -37,4 +37,6 @@ See [OWNER-GUIDE.md](OWNER-GUIDE.md) for editing and inquiry-form details.
 
 The existing Site identity is retained in `.openai/hosting.json`. This repository stores the source; no automatic deployment from this new repository has been configured. Publish the updated source through the existing Sites hosting workflow before expecting the new branding on the live website.
 
-See [domain-setup/CONNECT-CLOUDFLARE.md](domain-setup/CONNECT-CLOUDFLARE.md) for the domain setup and the ready-to-import DNS records. The existing host has registered both `finchandfolioevents.com` and `www.finchandfolioevents.com`; both were pending DNS and SSL validation when checked on November 5, 2026.
+Both `finchandfolioevents.com` and `www.finchandfolioevents.com` are connected with active SSL. The preferred public website is `https://www.finchandfolioevents.com`; the new apex redirects there. The former Love Bird domain still needs its Cloudflare edge redirect: see [domain-setup/REDIRECT-OLD-DOMAIN.md](domain-setup/REDIRECT-OLD-DOMAIN.md). See [domain-setup/CONNECT-CLOUDFLARE.md](domain-setup/CONNECT-CLOUDFLARE.md) for the retained new-domain DNS setup.
+
+See [SEO-LAUNCH-CHECKLIST.md](SEO-LAUNCH-CHECKLIST.md) for Google Search Console, the existing service-area Business Profile, Bing/IndexNow, AI search access, and copy-ready business information. Search-account verification and rankings are not established by a source upload.

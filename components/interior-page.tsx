@@ -12,6 +12,7 @@ import Image from "next/image";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { InquiryForm } from "@/components/inquiry-form";
+import { serviceGuides } from "@/app/service-guides";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -22,12 +23,12 @@ import { addOns, business, contact, eventServices, faqs, services, testimonials 
 const pages = {
   about: {
     eyebrow: "MEET YOUR COORDINATOR",
-    title: "Hi, I’m Vicky.",
+    title: "Meet Vicky, your Topeka coordinator and officiant.",
     intro: "I bring a calm, organized, and supportive presence to life’s most meaningful moments.",
   },
   services: {
     eyebrow: "WEDDING + EVENT SERVICES",
-    title: "Support for the moments that matter most.",
+    title: "Wedding and event services in Topeka.",
     intro: "From your first planning steps to the celebration itself, find thoughtful support for your wedding or event.",
   },
   process: {
@@ -42,7 +43,7 @@ const pages = {
   },
   faq: {
     eyebrow: "QUESTIONS, ANSWERED",
-    title: "A little clarity before we begin.",
+    title: "Wedding coordination and officiant FAQs.",
     intro: "Details about coordination, ceremonies, travel, and what it’s like to work together.",
   },
   gallery: {
@@ -110,7 +111,8 @@ function AboutContent() {
           <h2>Here for the people behind the plans.</h2>
           <p className="lead">I’m a Topeka-based wedding coordinator and officiant who believes your wedding day should feel like a celebration—not another event to manage.</p>
           <p>A public educator in Northeast Kansas since 2013, I’ve planned workshops and professional development, spoken at local and national education conferences, and supported events since 2016.</p>
-          <p>My wedding-industry journey began as an Event Assistant for the best wedding venue in Topeka in 2022, growing into a Venue Coordinator role by 2024. By the end of 2026 I have coordinated 30 weddings, and worked nearly 100 events in total.</p>
+          <p>My wedding-industry journey began as an Event Assistant at a Topeka wedding venue in 2022, growing into a Venue Coordinator role by 2024.</p>
+          <p>Finch and Folio Events is based in Topeka and travels to clients&apos; venues throughout Topeka, Shawnee County, and Northeast Kansas. Start with a conversation about your date, location, and the support you need.</p>
           <p>In addition to education, events and weddings, I try to routinely give back to my local community through community service. From working fundraising events at the Topeka Zoo, cooking dinner at The Ronald McDonald House, and sorting donations at Harvesters, I keep people at the heart of how I serve.</p>
           <blockquote><Quote />You should be celebrating—not worrying about what happens next.</blockquote>
         </div>
@@ -151,6 +153,10 @@ function ServicesContent() {
             </article>
           ))}
         </div>
+      </section>
+      <section className="service-resources section-pad">
+        <div className="section-heading"><p className="eyebrow">EXPLORE YOUR OPTIONS</p><h2>Find the right service for your plans.</h2><p>Compare coverage, prices, and answers to common questions about each kind of support.</p></div>
+        <nav className="service-resource-links" aria-label="Wedding and event service guides">{serviceGuides.map((guide) => <a key={guide.slug} href={`/services/${guide.slug}`}><h3>{guide.heading}</h3><p>{guide.description}</p><span>Read service details <ArrowRight aria-hidden="true" /></span></a>)}</nav>
       </section>
       <section className="event-services section-pad" id={eventServices.id}>
         <div className="section-heading">

@@ -345,6 +345,31 @@ h1 em, h2 em { color: #6e7a62; font-weight: 400; }
 .inquiry-form textarea { min-height: 130px; }
 .inquiry-form [data-slot=button] { margin-top: 1.5rem; min-height: 52px; padding-inline: 1.5rem; text-transform: uppercase; letter-spacing: .08em; }
 .form-note { color: #776d5b; font-size: .75rem; line-height: 1.5; }
+.service-resource-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+.service-resource-links > a { padding: 1.5rem; border: 1px solid var(--border); background: var(--card); }
+.service-resource-links h3 { margin: 0 0 .8rem; font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; }
+.service-resource-links p { color: #625946; line-height: 1.7; }
+.service-resource-links span { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; }
+.service-resource-links svg { width: 1rem; height: 1rem; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; font-size: .8rem; line-height: 1.6; }
+.breadcrumbs a { text-decoration: underline; }
+.service-guide-heading h1 { max-width: 58rem; }
+.service-guide-body { display: grid; grid-template-columns: minmax(0,2fr) minmax(15rem,1fr); align-items: start; gap: clamp(2rem,5vw,5rem); }
+.service-guide-body h2 { font-family: var(--font-serif); font-size: clamp(1.8rem,2.5vw,2.4rem); line-height: 1.2; font-weight: 400; }
+.service-guide-body article > h2:not(:first-child) { margin-top: 2.5rem; }
+.service-guide-body p, .service-guide-body li { line-height: 1.8; }
+.service-guide-body article p, .service-guide-body li { color: #625946; }
+.service-guide-body article a { text-decoration: underline; text-underline-offset: .2em; }
+.guide-package, .guide-question { margin-block: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.guide-package h3, .guide-question h3 { font-size: 1.1rem; line-height: 1.5; }
+.guide-package ul { padding-left: 1.2rem; list-style: disc; }
+.service-guide-aside { padding: 1.5rem; background: #e8ecdf; }
+.service-guide-aside h2 { margin-top: 0; }
+.service-guide-aside > a { display: block; margin-top: 1.2rem; }
+.guide-cta { padding: .9rem 1rem; background: var(--primary); color: var(--primary-foreground); text-align: center; }
+.service-guide-aside nav { display: grid; gap: 1rem; margin-top: 2rem; }
+.service-guide-aside nav a { text-decoration: underline; line-height: 1.6; }
+@media (max-width: 760px) { .service-guide-body, .service-resource-links { grid-template-columns: minmax(0,1fr); } }
 .form-error { padding: 1rem; border: 1px solid #8a2f26; color: #722721; background: #fff7f2; line-height: 1.6; }
 .inquiry-email-fallback { margin-top: 1.25rem; }
 .inquiry-email-fallback .text-link { display: inline-flex; align-items: center; gap: .5rem; }

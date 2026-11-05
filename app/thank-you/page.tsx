@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowLeft, Heart } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Inquiry Received | Finch and Folio Events",
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata("/thank-you", "Inquiry Received | Finch and Folio Events", "Your wedding or event inquiry has been submitted to Finch and Folio Events.", false);
 
 export default function ThankYouPage() {
   return (

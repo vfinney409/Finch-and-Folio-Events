@@ -1,12 +1,13 @@
 import { business } from "../site-content";
+import { indexablePaths } from "../service-guides";
+import { CONTENT_UPDATED } from "@/lib/seo";
 
 export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "about", "services", "process", "gallery", "testimonials", "faq", "contact"].map((path, index) => `  <url>
-    <loc>${business.website}/${path}</loc>
-    <changefreq>monthly</changefreq>
-    <priority>${index === 0 ? "1.0" : "0.7"}</priority>
+${indexablePaths.map((path) => `  <url>
+    <loc>${business.website}${path}</loc>
+    <lastmod>${CONTENT_UPDATED}</lastmod>
   </url>`).join("\n")}
 </urlset>`;
 

@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { inquiryEmail, inquiryText, submitInquiry } from "@/lib/inquiry.mjs";
+import { INQUIRY_ENDPOINT, inquiryEmail, inquiryText, submitInquiry } from "@/lib/inquiry.mjs";
 
 export function InquiryForm({ children, recipient, subject, successUrl }: {
   children: ReactNode;
@@ -32,7 +32,7 @@ export function InquiryForm({ children, recipient, subject, successUrl }: {
     sending.current = true;
     setStatus("sending");
     try {
-      await submitInquiry(data, recipient);
+      await submitInquiry(data);
       window.location.assign(successUrl);
     } catch {
       setStatus("failed");
@@ -53,7 +53,7 @@ export function InquiryForm({ children, recipient, subject, successUrl }: {
   }
 
   return (
-    <form ref={formRef} id="inquiry-form" action={emailDraft} method="POST" encType="text/plain"
+    <form ref={formRef} id="inquiry-form" action={INQUIRY_ENDPOINT} method="POST"
       className="inquiry-form" onSubmit={handleSubmit} onChange={(event) => updateDraft(event.currentTarget)}
       aria-busy={status === "sending"}>
       {children}

@@ -270,11 +270,8 @@ function ContactContent({ serviceId }: { serviceId?: string }) {
         <div className="contact-links"><a className="contact-link" href={`mailto:${contact.email}`}><Mail />{contact.email}</a><a className="contact-link" href={`tel:${contact.phoneHref}`}><Phone />{contact.phoneDisplay}</a><a className="contact-link" href={contact.instagramUrl} target="_blank" rel="noreferrer">{contact.instagramHandle}</a></div>
       </div>
       <InquiryForm recipient={contact.email} subject={`New ${business.name} inquiry`} successUrl="/thank-you">
-        <input type="hidden" name="_subject" value={`New ${business.name} inquiry`} />
-        <input type="hidden" name="_next" value={`${business.website}/thank-you`} />
-        <input type="hidden" name="_url" value={`${business.website}/contact#inquiry-form`} />
-        <input type="hidden" name="_template" value="table" />
-        <input className="honeypot-field" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <input type="hidden" name="subject" value={`New ${business.name} inquiry`} />
+        <input className="honeypot-field" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div className="form-heading"><CalendarHeart aria-hidden="true" /><h3>Tell me about your day.</h3><p>Share a few details below and Vicky will follow up personally.</p></div>
         <FieldGroup className="form-grid">
           <Field><FieldLabel htmlFor="contact-name">Your name</FieldLabel><Input id="contact-name" name="Name" autoComplete="name" required /></Field>

@@ -64,13 +64,15 @@ test("supports a preselected event inquiry with current email branding and redir
   const html = await renderPage("/contact?service=event-services");
   assert.match(html, /<option(?=[^>]*value="Event Services")(?=[^>]*selected)[^>]*>/);
   assert.match(html, /New Finch and Folio Events inquiry/);
-  assert.match(html, /https:\/\/www\.finchandfolioevents\.com\/thank-you/);
   assert.match(html, /Wedding or event details/);
   assert.match(html, /the-first-chapter|The First Chapter/);
   assert.match(html, /The Duology/);
   assert.match(html, /Open an email draft instead/);
-  assert.match(html, /action="mailto:victoria\.finney91@gmail\.com/);
-  assert.doesNotMatch(html, /action="https:\/\/formsubmit\.co/);
+  assert.match(html, /action="https:\/\/formspree\.io\/f\/xzeewjro"/);
+  assert.match(html, /name="subject"/);
+  assert.match(html, /name="_gotcha"/);
+  assert.match(html, /href="mailto:victoria\.finney91@gmail\.com/);
+  assert.doesNotMatch(html, /formsubmit\.co|name="_honey"|name="_template"/);
   assert.doesNotMatch(html, /You(?:&#x27;|&apos;|')ll receive an email confirming/);
   assert.doesNotMatch(html, /Love Bird Weddings|lovebirdbyvfinney\.com/);
 });

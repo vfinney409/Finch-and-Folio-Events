@@ -43,11 +43,11 @@ The circular botanical logo is `public/assets/finch-and-folio-round.svg`. The si
 
 ## Inquiry form
 
-The form sends inquiries to the existing business email through FormSubmit's AJAX endpoint. It includes all five wedding services, Event Services, and a Not Sure Yet option. Service-card inquiry links preselect the corresponding service. Event inquiries can leave the partner field blank.
+The form sends inquiries through the owner-supplied Formspree endpoint, `https://formspree.io/f/xzeewjro`. The receiving email and notification settings are managed in that Formspree form's dashboard. It includes all five wedding services, Event Services, and a Not Sure Yet option. Service-card inquiry links preselect the corresponding service. Event inquiries can leave the partner field blank.
 
-The subject line and success page use Finch and Folio Events branding. The form only opens the success page after the provider explicitly confirms acceptance. It waits at most ten seconds, preserves entered details if delivery cannot be confirmed, and offers an email draft containing those details plus a copy option. The draft opens the visitor's email app; the visitor must press Send there. Automatic replies are not promised because FormSubmit does not support them for AJAX submissions.
+The subject line and success page use Finch and Folio Events branding. The form only opens the success page after Formspree confirms acceptance. It waits at most ten seconds, preserves entered details if delivery cannot be confirmed, and offers an email draft containing those details plus a copy option. The draft opens the visitor's email app; the visitor must press Send there. Automatic replies are not promised; configure any desired autoresponse in Formspree. Native HTML submission also posts to Formspree if JavaScript is unavailable.
 
-If the receiving email is not yet activated with FormSubmit, the owner must complete the provider's activation email. Confirm delivery with an owner-authorized test after deployment. Local checks do not establish that emails have been delivered. The honeypot and the provider's existing spam protection remain in place.
+The receiving email must be verified and the Email notification workflow enabled in Formspree. Confirm delivery with an owner-authorized test after deployment. Local checks do not establish that emails have been delivered. The `_gotcha` honeypot and Formspree's spam protection remain in place. FormSubmit is no longer used by this website.
 
 ## Publish and verify
 

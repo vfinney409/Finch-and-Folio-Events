@@ -345,6 +345,12 @@ h1 em, h2 em { color: #6e7a62; font-weight: 400; }
 .inquiry-form textarea { min-height: 130px; }
 .inquiry-form [data-slot=button] { margin-top: 1.5rem; min-height: 52px; padding-inline: 1.5rem; text-transform: uppercase; letter-spacing: .08em; }
 .form-note { color: #776d5b; font-size: .75rem; line-height: 1.5; }
+.form-error { padding: 1rem; border: 1px solid #8a2f26; color: #722721; background: #fff7f2; line-height: 1.6; }
+.inquiry-email-fallback { margin-top: 1.25rem; }
+.inquiry-email-fallback .text-link { display: inline-flex; align-items: center; gap: .5rem; }
+.inquiry-email-fallback .text-link svg { width: 1rem; height: 1rem; }
+.copy-inquiry { padding: .5rem 0; border: 0; background: transparent; color: inherit; text-decoration: underline; cursor: pointer; }
+.form-note a { text-decoration: underline; overflow-wrap: anywhere; }
 .honeypot-field { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
 .thanks-page { min-height: 100vh; padding: 8vw; display: grid; place-items: center; background: #1a170b; color: #f6f1eb; text-align: center; }

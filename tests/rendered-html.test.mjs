@@ -68,5 +68,15 @@ test("supports a preselected event inquiry with current email branding and redir
   assert.match(html, /Wedding or event details/);
   assert.match(html, /the-first-chapter|The First Chapter/);
   assert.match(html, /The Duology/);
+  assert.match(html, /Open an email draft instead/);
+  assert.match(html, /action="mailto:victoria\.finney91@gmail\.com/);
+  assert.doesNotMatch(html, /action="https:\/\/formsubmit\.co/);
+  assert.doesNotMatch(html, /You(?:&#x27;|&apos;|')ll receive an email confirming/);
   assert.doesNotMatch(html, /Love Bird Weddings|lovebirdbyvfinney\.com/);
+});
+
+test("does not claim an unverified confirmation email was delivered", async () => {
+  const html = await renderPage("/thank-you");
+  assert.match(html, /Your inquiry has been/);
+  assert.doesNotMatch(html, /confirmation has been|sent to your email/);
 });

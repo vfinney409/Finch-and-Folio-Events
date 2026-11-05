@@ -13,9 +13,8 @@ export default function ThankYouPage() {
         <Heart aria-hidden="true" />
         <h1>Your inquiry is on its way.</h1>
         <p>
-          Thank you for telling me about your wedding or event. A confirmation has been
-          sent to your email, and I&apos;ll review your details and follow up
-          personally soon.
+          Thank you for telling me about your wedding or event. Your inquiry has been
+          submitted, and I&apos;ll review your details and follow up personally soon.
         </p>
         <a href="/"><ArrowLeft aria-hidden="true" /> Return to Finch and Folio Events</a>
       </section>

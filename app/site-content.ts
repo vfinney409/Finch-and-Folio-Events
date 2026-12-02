@@ -51,7 +51,7 @@ export const faqs = [
   },
   {
     question: "Is day-of coordination the same as wedding planning?",
-    answer: "Day-of coordination carries out the plans you have already made. Finch and Folio Events does not currently provide comprehensive wedding planning or event design. If you want to plan your own wedding but need a roadmap, The First Chapter offers budget, timeline, and vendor assistance for $150.",
+    answer: "Day-of coordination carries out the plans you have already made. You hire a day-of coordinator after you've booked the majority of your vendors and made arrangements. Starting 3-6 months before your event, the coordinator helps you tie up any planning loose-ends and is with you day-of to execute timeline, communicate with vendors, and ensure everything runs smoothly. Comprehensive planning and coordination starts earlier in your planning journey and the coordinator acts as a guide throughout the entire planning and event day process.",
   },
   {
     question: "Can we personalize our ceremony?",
@@ -59,7 +59,7 @@ export const faqs = [
   },
   {
     question: "Who is The Short Story for?",
-    answer: "This micro-wedding officiant service is for ceremonies with up to 49 guests and no more than eight people in the processional, including the couple. It includes two hours of event-day service, with arrival one hour before the ceremony.",
+    answer: "This micro-wedding officiant service is for ceremonies with up to 100 guests and no more than eight people in the processional, including the couple. It includes two hours of event-day service, with arrival one hour before the ceremony.",
   },
   {
     question: "Do you travel outside Topeka?",
@@ -67,7 +67,7 @@ export const faqs = [
   },
   {
     question: "Can you coordinate and officiate our wedding?",
-    answer: "Yes. The Duology combines officiant and day-of coordination services for $1,100, bringing both services together in one streamlined experience.",
+    answer: "No. Finch and Folio Events does not currently offer both officiant and coordination services simultaneously.",
   },
   {
     question: "Do you support events other than weddings?",
@@ -80,5 +80,19 @@ export const faqs = [
   {
     question: "Why hire a professional instead of asking a guest?",
     answer: "A trained coordinator becomes the point person for vendors and logistics, while a professional officiant guides the ceremony with warmth and clarity. The people on your guest list get to stay present and enjoy the celebration with you.",
+  },
+  {
+    question: "What services does Finch and Folio Events not offer?",
+    answer: "Finch and Folio Events does not currently offer the following services:",
+    items: [
+      "24/7 Availability or immediate responses. Clients can generally expect a response within 24–48 business hours.",
+      "Signing vendor contracts or submitting payments on behalf of clients.",
+      "Providing rental equipment, transporting decorations or rental items, or storing event materials.",
+      "Providing or operating audiovisual (AV) equipment.",
+      "Guest RSVP tracking and management.",
+      "Food pickup or delivery services.",
+      "Off-site errands on the wedding day.",
+      "Alcohol service or bar management.",
+    ],
   },
 ];

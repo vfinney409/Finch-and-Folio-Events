@@ -322,6 +322,7 @@ h1 em, h2 em { color: #6e7a62; font-weight: 400; }
 .faq-list summary b { font-family: var(--font-sans); font-weight: 400; transition: transform .2s; }
 .faq-list details[open] summary b { transform: rotate(45deg); }
 .faq-list details p { max-width: 42rem; margin: -.5rem 1rem 1.8rem 3rem; color: #625946; line-height: 1.75; }
+.faq-list details ul { max-width: 42rem; margin: -.5rem 1rem 1.8rem 3rem; padding-left: 1.2rem; color: #625946; line-height: 1.75; }
 
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; background: #1a170b; color: #f6f1eb; }
 .contact-copy { align-self: start; }
@@ -476,6 +477,7 @@ footer p { grid-column: 1/-1; margin: 0; padding-top: 1rem; border-top: 1px soli
   .gallery-quote { min-height: 320px; }
   .faq-list summary { grid-template-columns: 2.2rem 1fr 1rem; font-size: 1.15rem; }
   .faq-list details p { margin-left: 2.2rem; }
+  .faq-list details ul { margin-left: 2.2rem; }
   .inquiry-form { padding: 1.4rem; }
   .form-grid { grid-template-columns: 1fr; }
   .inquiry-form input, .inquiry-form textarea, .inquiry-form select { font-size: 16px; width: 100%; }

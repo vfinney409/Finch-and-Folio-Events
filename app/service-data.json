@@ -90,14 +90,33 @@
       "notes": []
     },
     {
-      "id": "the-duology",
-      "name": "The Duology",
-      "category": "Combine and Save: Officiant & Day-of Coordination",
-      "price": 1100,
+      "id": "the-whole-story",
+      "name": "The Whole Story",
+      "category": "Comprehensive Wedding Planning & Coordination",
+      "price": 3200,
       "currency": "USD",
-      "description": "Bring your ceremony and celebration together with combined officiant and day-of coordination services.",
-      "includes": [],
-      "notes": []
+      "description": "For couples who want a trusted planning partner that will see them through every step of the wedding journey. Clients who select “The Whole Story” receive all services included in “The First Chapter” planning & “The Plot Comes Together” day-of coordination services, with added planning support throughout their entire planning journey.",
+      "consultation": "A complimentary 30-minute consultation, in person or virtually, before contract signing. The following services are provided upon full payment.",
+      "includes": [
+        "Initial consultation to establish wedding vision & priorities",
+        "One scheduled planning consultation per month, beginning approximately 12 months before the wedding.",
+        "Meetings are approximately 60 minutes and may be conducted virtually or in person locally, subject to availability and proximity.",
+        "Couples booking fewer than 12 months before their wedding may schedule meetings as needed throughout their remaining planning period.",
+        "Coordinator attendance at one venue tour prior to booking",
+        "Coordinator attendance at up to three vendor consultation meetings",
+        "Ongoing email support within 24-48 hours during business hours",
+        "Budget & planning timeline guidance & development",
+        "Vendor research & recommendations",
+        "Venue walkthrough with decor, layout, & floorplan brainstorming**",
+        "Planning deadline & reminders",
+        "Event timeline development, vendor arrival confirmation, & final logistics",
+        "One hour ceremony rehearsal",
+        "Eight Wedding-day hours* starting four hours before scheduled ceremony start time, including but not limited to: venue coordinator communication, final decor walk-through with rental vendors, vendor check-in & communication, processional lineup & support, timeline execution, bustling assistance, DJ coordination for grand entrance, reception announcements, & transitions, cake-cutting, and event-day troubleshooting."
+      ],
+      "notes": [
+        "*Additional wedding day hours & planning sessions can be scheduled and will be billed as an \"add-on service\" either at service agreement booking or later via an agreed service addendum.",
+        "** Day-of set-up & tear-down services can be scheduled and will be billed as an “add-on service” either at service agreement booking or later via an agreed service addendum."
+      ]
     }
   ],
   "eventServices": {

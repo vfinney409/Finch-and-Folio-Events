@@ -143,7 +143,7 @@ function ServicesContent() {
         </div>
         <div className="service-grid">
           {services.map((service) => (
-            <article className={`service-card${service.id === "the-duology" ? " service-bundle" : ""}`} id={service.id} key={service.id}>
+            <article className={`service-card${service.id === "the-whole-story" ? " service-bundle" : ""}`} id={service.id} key={service.id}>
               <div className="card-top"><span>{service.number}</span><HeartHandshake /></div>
               <div className="service-title-row"><h3>{service.title}</h3><p className="price"><span className="sr-only">Service fee </span><strong>{service.price}</strong></p></div>
               <p className="service-category">{service.category}</p>
@@ -258,7 +258,7 @@ function FAQContent() {
   return (
     <section className="faq section-pad">
       <div className="faq-heading"><p className="eyebrow">HAVE ANOTHER QUESTION?</p><h2>Let’s talk it through.</h2><p>Vicky is happy to answer anything that would help you feel ready.</p><a href={`mailto:${contact.email}`}><Mail />Send Vicky a note</a></div>
-      <div className="faq-list">{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<b>+</b></summary><p>{faq.answer}</p></details>)}</div>
+      <div className="faq-list">{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<b>+</b></summary>{faq.answer && <p>{faq.answer}</p>}{"items" in faq && faq.items && <ul>{faq.items.map((item) => <li key={item}>{item}</li>)}</ul>}</details>)}</div>
     </section>
   );
 }

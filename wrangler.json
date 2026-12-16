@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "finch-and-folio-events",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-06-01",
+  "keep_vars": true,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "finch-inquiries",
+    "migrations_dir": "drizzle"
+  }]
+}

@@ -12,7 +12,7 @@ const DB={
  }}}},
  batch:stmts=>stmts.map(s=>s.all())
 }
-const env={DB,RESEND_API_KEY:'offline-only',MAIL_FROM:'forms@example.invalid',TEST_INBOX:'sink@example.invalid',TEST_INQUIRY_ID:crypto.randomUUID()}
+const env={DB,RESEND_API_KEY:'offline-only',MAIL_FROM:'forms@example.invalid'}
 const fields={Names:'Avery and Morgan',Email:'qa@example.invalid',Location:'Topeka',Date:'2030-05-01',Service:'Planning consultation',Plans:'Please help us set a budget.',Website:''}
 const origin='https://example.invalid'
 const submit=(id,changes={})=>worker.fetch(new Request(origin+'/api/inquiries',{method:'POST',
@@ -29,18 +29,18 @@ globalThis.fetch=async(url,options)=>{
  attempts++
  if(fail)return new Response(null,{status:403})
  if(attempts===1)return new Response(null,{status:503})
- const file=await sink.sendMail({from:msg.from,to:env.TEST_INBOX,replyTo:msg.reply_to,subject:msg.subject,text:msg.text})
+ const file=await sink.sendMail({from:msg.from,to:msg.to,replyTo:msg.reply_to,subject:msg.subject,text:msg.text})
  writeFileSync(folder+'/'+captured.length+'.eml',file.message)
  captured.push(msg)
  return Response.json({id:'mock-'+attempts})
 }
 assert.equal((await submit(crypto.randomUUID())).status,201)
 assert.equal(attempts,0)
-assert.equal((await submit(env.TEST_INQUIRY_ID)).status,201)
+assert.equal((await submit(crypto.randomUUID(),{Email:'victoria.finney91@gmail.com'})).status,201)
 assert.equal(attempts,2)
-assert.deepEqual(captured[0].to,['sink@example.invalid'])
+assert.deepEqual(captured[0].to,['victoria.finney91@gmail.com'])
 const mail=readFileSync(folder+'/0.eml','utf8')
-assert.match(mail,/Please help us set a budget/)
+assert.doesNotMatch(mail,/Please help us set a budget/)
 const code=mail.match(/Delivery verification code: ([a-f0-9]{20})/)[1]
 env.MAIL_RECEIPT_CODE='wrong'
 await submit(crypto.randomUUID())

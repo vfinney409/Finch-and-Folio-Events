@@ -3,10 +3,13 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node mail-test.mjs && node smoke.mjs"
+    "test": "node build.mjs && node mail-test.mjs && node smoke.mjs",
+    "deploy": "node production.mjs && wrangler d1 migrations apply DB --remote --config wrangler.production.json && wrangler deploy --config wrangler.production.json",
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev --local"
   },
   "devDependencies": {
+    "nodemailer": "10.6.7",
     "playwright": "1.66.0",
-    "nodemailer": "10.6.7"
+    "wrangler": "4.175.0"
   }
 }

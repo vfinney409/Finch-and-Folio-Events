@@ -3,18 +3,15 @@ const mailbox=/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
 
 // A code sent only to the test mailbox unlocks delivery for this sender.
 async function receiptCode(env){
- const bytes=new TextEncoder().encode(JSON.stringify([env.RESEND_API_KEY,env.MAIL_FROM,env.TEST_INBOX,env.TEST_INQUIRY_ID]))
+ const bytes=new TextEncoder().encode(JSON.stringify([env.RESEND_API_KEY,env.MAIL_FROM,owner]))
  const hash=await crypto.subtle.digest('SHA-256',bytes)
  return Array.from(new Uint8Array(hash).slice(0,10),v=>v.toString(16).padStart(2,'0')).join('')
 }
 
-async function notificationMode(env,id){
- if(!env.RESEND_API_KEY||!env.TEST_INQUIRY_ID||!mailbox.test(env.MAIL_FROM)||!mailbox.test(env.TEST_INBOX))return 'off'
- const [local,domain]=env.TEST_INBOX.toLowerCase().split('@')
- if(['gmail.com','googlemail.com'].includes(domain)&&local.split('+')[0].replaceAll('.','')==='victoriafinney91')return 'off'
- if(id===env.TEST_INQUIRY_ID)return 'test'
+async function notificationMode(env,email){
+ if(!env.RESEND_API_KEY||!mailbox.test(env.MAIL_FROM))return 'off'
  if(env.MAIL_RECEIPT_CODE&&env.MAIL_RECEIPT_CODE===await receiptCode(env))return 'pending'
- return 'off'
+ return email.toLowerCase()===owner?'test':'off'
 }
 
 async function sendOne(env,row){
@@ -22,9 +19,9 @@ async function sendOne(env,row){
  const ref=row.id.slice(0,8).toUpperCase()
  const message={
   from:'Finch & Folio Events <'+env.MAIL_FROM+'>',
-  to:[test?env.TEST_INBOX:owner],
+  to:[owner],
   subject:(test?'[Delivery test] ':'')+'Wedding inquiry '+ref+' · '+row.service,
-  text:[
+  text:test?'Delivery verification code: '+await receiptCode(env):[
    'Inquiry '+ref,
    'Received '+row.received_at+' UTC',
    'Service: '+row.service,

@@ -44,7 +44,7 @@ async function receive(request,env,url,ctx){
  ])
  if(limit.results[0].attempts>8)return reply(429)
  const {Names,Email,Date:date,Location,Service,Plans}=data
- const mode=await notificationMode(env,id)
+ const mode=await notificationMode(env,Email)
  const result=await db.prepare('INSERT INTO inquiries(id,names,email,wedding_date,location,service,plans,notification_state) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(id,Names,Email,date,Location,Service,Plans,mode).run()
  if(!result.success)return reply(503)
  if(mode!=='off'){

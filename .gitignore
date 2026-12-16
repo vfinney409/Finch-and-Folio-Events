@@ -1,6 +1,7 @@
-# graft's local graph cache — regenerable, not committed (run `graft build`).
-/graft/
+node_modules/
 dist/
 .test-inbox/
-node_modules/
 .env*
+.dev.vars*
+.wrangler/
+wrangler.production.json

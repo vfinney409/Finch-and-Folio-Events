@@ -1,0 +1,405 @@
+/* Page-specific compositions */
+.inner:not(.services){--rule:var(--sand);--wash:#c8b7a729;--accent:var(--olive)}
+.inner.d1:not(.services) header{position:relative;color:var(--ink)}
+.inner.d4:not(.services){--rule:var(--brown);--wash:#6b5a3e33;--accent:var(--sand)}
+.inner.d2:not(.services){color:var(--olive)}
+.inner.d3:not(.services){--rule:var(--sage)}
+.inner.d5:not(.services){--rule:var(--ink);--accent:var(--amber)}
+.inner:not(.services) main>div:not(.related){position:relative}
+.inner:not(.services) h1{font-size:clamp(54px,7.7vw,160px);line-height:1;letter-spacing:-.05em;margin:0}
+.inner:not(.services) h3{line-height:1.1}
+.inner:not(.services) .letter{background:none;padding:0;text-align:inherit}
+.inner:not(.services) .letter .cta{margin-top:18px}
+.exposure{overflow:hidden;isolation:isolate}
+.exposure img{object-position:50% 40%}
+.exposure img[src="v.webp"]{object-position:50% 30%}
+.inner:not(.services) [hidden]{display:none!important}
+.choices{display:flex;gap:1.5em;align-items:center;flex-wrap:wrap}
+.choices button,.creditLine,.album small{font:12px/1.6 f0;letter-spacing:.12em;text-transform:uppercase}
+.choices button{padding:12px 0;position:relative}
+.choices button:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;scale:0 1;transition:scale .45s;transform-origin:left}
+.choices button[aria-pressed=true]:after,.choices button:hover:after{scale:1}
+.inner:not(.services) .rows,.roles{display:flex;gap:5vw;padding:6vw;background:var(--wash)}
+.inner:not(.services) :is(.rows,.roles) article{flex:1}
+.sign{font:44px f1;color:var(--accent)}
+.inner:not(.services) .cta{max-width:100%}
+.inner:not(.services) .closing{padding-block:6vw}
+/* Portrait with a handwritten introduction */
+.bio{display:grid;grid-template-columns:39% 1fr;grid-template-rows:auto auto 1fr;gap:22px 7%;align-items:center;padding:4vw 9% 8vw}
+.bio>small{align-self:end}
+.bio .portraitPrint{grid-area:1/1/4/2;height:min(52vw,83vh);animation:develop 1s}
+.bio .friendPrint{position:absolute;width:13%;height:16vw;left:31%;bottom:5%;border:7px solid var(--paper);rotate:-7deg;animation:drop 1.2s both}
+.bio article{align-self:start}
+.bio article b{font-size:clamp(42px,4.4vw,100px);margin:0;animation:signature 1.8s both}
+.bio p{margin:0 0 16px}
+.bio .choose{display:inline-block;margin-top:16px}
+.roles{border-block:1px solid var(--rule)}
+.roles h3{font-size:clamp(31px,3.1vw,68px)}
+/* Process with a moving milestone */
+.pathway{padding:3vw 7% 6vw}
+.pathway>div:first-child{text-align:center}
+.pathway h1{margin-top:16px!important}
+.pathway .choices{justify-content:space-between;gap:8px;margin-top:3vw}
+.pathway .choices button:after{display:none}
+.pathway .choices button{opacity:.74}
+.pathway .choices button[aria-pressed=true]{opacity:1;color:var(--accent)}
+.track{height:1px;background:var(--rule);margin:8px 0 3vw}
+.track span{display:block;height:2px;background:var(--accent);transition:width .8s cubic-bezier(.3,.7,.2,1);position:relative}
+.track span:after{content:'';position:absolute;right:0;top:-5px;width:12px;height:12px;rotate:45deg;background:inherit}
+.stepView{display:grid;grid-template-columns:53% 1fr;gap:7%;align-items:center}
+.stepView .exposure{height:29vw;animation:cut .85s}
+.stepView article{animation:slideCopy .7s both}
+.stepView h2{margin:15px 0;font-size:clamp(40px,5vw,95px)}
+.stepView button{padding:14px 0}
+.process .feature{background:var(--wash)}
+/* Gallery with two arrangements */
+.albumTop{display:flex;align-items:end;justify-content:space-between;padding:3vw 5%}
+.albumTop h1{max-width:70%}
+.inner:not(.services) #gallery.album{padding:0 5%;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:2vw;align-items:start}
+.inner #gallery.album button:nth-child(n){width:100%;height:auto;grid-area:auto;margin:0;text-align:left;overflow:visible}
+.inner #gallery.album button:nth-child(1){grid-row:1/3}
+.inner #gallery.album button:nth-child(3){grid-row:1/3;grid-column:3}
+.inner #gallery.album button:nth-child(5){grid-column:1/-1;width:54%;margin:0 auto}
+.inner #gallery.album img{height:auto;width:100%;border-radius:0;transition:scale .55s}
+.inner #gallery.album button:hover img{transform:none;scale:.97}
+.album small{margin-top:12px}
+.inner #gallery.album.proofs{grid-template-columns:repeat(5,1fr);min-height:45vh}
+.inner #gallery.album.proofs button:nth-child(n){grid-area:auto;width:100%;rotate:0deg;translate:0}
+.inner #gallery.album.proofs img{height:20vw;border-radius:0}
+.creditLine{text-align:center;padding:48px 0}
+/* Correspondence carousel */
+.postcards{text-align:center;padding:4vw 23% 6vw;min-height:72vh;overflow:hidden;isolation:isolate}
+.postcards>.exposure{position:absolute;z-index:-1;transition:translate 1s,rotate 1s}
+.edgeLeft{width:22%;left:-4%;height:78%;top:6%;rotate:-7deg}
+.edgeRight{width:21%;right:-3%;height:62%;bottom:8%;rotate:8deg}
+.postcards.reverse .edgeLeft{translate:-12% 12%;rotate:4deg}
+.postcards.reverse .edgeRight{translate:-5% -15%;rotate:-7deg}
+.postcards article>div{animation:cardFlip .85s both;transform-origin:50% 90%}
+.postcards article{margin:25px 0}
+.postcards blockquote{font-size:clamp(34px,3.65vw,80px);margin:14px auto 26px}
+.postcards .turn{width:204px;margin:28px auto}
+/* Search and topic filters */
+.help{display:grid;grid-template-columns:35% 1fr;gap:8%;padding:4vw 8% 8vw;align-items:start}
+.helpTitle{position:sticky;top:48px}
+.helpTitle h1{font-size:6.3vw!important}
+.helpTitle label{display:block;margin:42px 0 32px}
+.help input{color-scheme:light;border-color:var(--rule)}
+.help .exposure{height:13vw}
+.help .exposure img{transition:scale .9s}
+.helpTitle:focus-within img{scale:1.13}
+.answerList [role=status]{margin:32px 0 16px;color:var(--accent)}
+.answerList summary{font-size:clamp(25px,2.4vw,50px)}
+.answerList details{border-color:var(--rule);animation:shortDrop .45s}
+.answerList details p{animation:shortDrop .5s}
+.answerList .choose{display:inline-block;margin-top:42px}
+/* Live stationery */
+.correspondence{display:grid;grid-template-columns:1fr 1.15fr;gap:3vw 7vw;padding:3vw 8% 6vw;align-items:center}
+.sendTitle{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:2vw}
+.letterhead{background:var(--paper);color:var(--olive);padding:4vw;box-shadow:0 18px 54px #0f10081a;outline:1px solid var(--sand);outline-offset:-14px;rotate:-3deg;overflow-wrap:anywhere;animation:mail 1.2s both}
+.stamp{width:6vw;height:7vw;margin:0 0 22px auto;padding:4px;border:2px dashed var(--brown)}
+.letterhead b{font-size:clamp(36px,4.5vw,86px);margin:15px 0}
+.letterhead p{font:clamp(24px,2.2vw,46px)/1.4 f1}
+.letterhead p span{font-family:f2}
+.request label{letter-spacing:.08em}
+.inner .request :is(input,textarea,select){border-color:var(--rule);color-scheme:light}
+.inner .request option{background:var(--paper)}
+.inner.d4 :is(.request,.help) :is(input,textarea,select){color-scheme:dark}
+.inner.d4 .request option{background:var(--ink)}
+.request p,.request>a{font-size:14px}
+.request>a{text-decoration:underline;text-underline-offset:4px}
+.request{min-width:0}
+/* Full planning — fan of photographs */
+.planDesk{display:grid;grid-template-columns:47% 1fr;gap:7vw;padding:6vw 8%;align-items:center;min-height:76vh}
+.planDesk h1,.consult h1,.intimate h1{margin:20px 0 32px!important;font-size:clamp(50px,6.4vw,140px)!important}
+.fan{position:relative;height:35vw}
+.fan .exposure{position:absolute;width:65%;height:100%;inset:0 17%;transform-origin:50% 98%;border:6px solid var(--paper);box-shadow:0 15px 35px #0f100833;transition:rotate .95s,translate .95s;animation:fanOpen 1.25s both}
+.fan .exposure:first-child{rotate:-18deg}
+.fan .exposure:nth-child(2){rotate:16deg}
+.fan .exposure:last-child{rotate:-3deg}
+.fan.dealt .exposure:first-child{rotate:-28deg;translate:-5% -7%}
+.fan.dealt .exposure:nth-child(2){rotate:24deg;translate:8% -6%}
+.fan.dealt .exposure:last-child{rotate:9deg;translate:0 4%}
+.planDesk p{min-height:5.5em}
+/* Coordination — expandable timeline */
+.schedule{padding:3vw 8% 7vw}
+.schedule h1{margin:16px 0 4vw!important}
+.run{display:grid;grid-template-columns:1fr 47%;gap:8vw;align-items:start}
+.agenda details{border-color:var(--rule)}
+.agenda summary{font-size:clamp(27px,3vw,64px)}
+.agenda summary small{margin:0 2vw 0 0}
+.agenda summary:after{margin-left:auto}
+.agenda h3{font:italic 28px f1;margin:24px 0 0}
+.agenda p{animation:enter .5s}
+.clockImage{overflow:hidden}
+.clockImage .exposure{height:34vw;animation:rolling .75s}
+/* Ceremony — a reading spread */
+.vows{padding:3vw 7% 6vw;text-align:center;background:var(--wash)}
+.vows h1{margin:14px 0 3vw!important}
+.book{display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:0 auto 18px;box-shadow:0 15px 44px #0f100826;text-align:left;background:var(--paper);color:var(--ink)}
+.binding{position:relative}
+.binding .exposure{position:absolute;inset:0;animation:develop 1s}
+.leaf{padding:4vw;background:linear-gradient(90deg,#6b5a3e26,transparent 8%);display:flex;flex-direction:column;justify-content:space-between}
+.leaf article{perspective:1000px;min-height:230px}
+.leaf article div{transform-origin:left;animation:pageTurn .9s both}
+.leaf h3{font-size:clamp(36px,4.2vw,72px)}
+.leaf .turn{margin-top:22px}
+/* Micro ceremony — a guest-count tool */
+.intimate{padding:4vw 8%;min-height:74vh;display:grid;grid-template-columns:42% 1fr;gap:9vw;align-items:center}
+.intimate .exposure{aspect-ratio:4/5;border-radius:50%;outline:1px solid var(--rule);outline-offset:12px;transition:border-radius 1s;animation:aperture 1s}
+.intimate.outside .exposure{border-radius:6%}
+.intimate label{display:block;margin-top:28px}
+.intimate output{float:right;font:28px f1}
+.intimate input{accent-color:var(--accent);padding:6px 0;cursor:pointer}
+.intimate [role=status]{font:24px f1}
+.microNote{padding:5vw 8%;background:var(--wash);text-align:center}
+.microNote p{margin:15px auto;font:32px f1}
+/* Consultation — working checklist */
+.consult{display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding:5vw 8%;align-items:center}
+.callIntro .exposure{height:15vw;margin-top:34px}
+.pad{padding:3vw 4vw;background:var(--wash);border-top:5px solid var(--accent);animation:shortDrop .8s}
+.pad label{display:flex;align-items:center;gap:16px;cursor:pointer;font:24px/1.1 var(--face);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--rule);padding:14px 0}
+.pad input{width:20px;height:20px;accent-color:var(--olive)}
+.pad span{transition:translate .45s}
+.pad input:checked+span{translate:12px;color:var(--accent)}
+.pad p{font-size:15px}
+@keyframes signature{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-15%)}}
+@keyframes slideCopy{from{opacity:0;translate:12% 0}}
+@keyframes cardFlip{from{opacity:0;transform:perspective(1200px) rotateX(32deg) rotateZ(3deg)}}
+@keyframes shortDrop{from{opacity:0;translate:0 -14px}}
+@keyframes mail{from{opacity:0;translate:-15% 30%;rotate:-15deg}}
+@keyframes fanOpen{from{opacity:0;rotate:0deg;translate:0 15%}}
+@keyframes rolling{from{opacity:0;translate:0 20%;clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes pageTurn{from{opacity:0;transform:rotateY(-84deg)}}
+@keyframes aperture{from{clip-path:circle(0)}to{clip-path:circle(75%)}}
+
+/* Horizon */
+.d1 .bio{background:var(--olive);color:var(--paper)}
+.d1 .bio .friendPrint{display:none}
+.d1 .bio .portraitPrint{margin-left:-9vw;height:100%;min-height:65vh}
+.d1 .postcards{background:linear-gradient(#0f100890,#0f100895),url(17.webp) center 76%/cover;color:var(--paper)}
+.d1 .postcards .exposure{display:none}
+.d1 .postcards .sign{color:inherit}
+.d1 .helpTitle .exposure{height:20vw}
+.d1 .planDesk{background:var(--ink);color:var(--paper)}
+.d1 .run{grid-template-columns:38% 1fr}
+.d1 .clockImage{margin-right:-8vw}
+.d1 .intimate{background:var(--olive);color:var(--paper)}
+.d1 .intimate input{accent-color:var(--sand)}
+.d1 .consult{background:linear-gradient(90deg,#0f1008bd,transparent),url(1.webp) center/cover;color:var(--paper)}
+.d1 .callIntro .exposure{display:none}
+.d1 .pad{background:var(--paper);color:var(--ink)}
+/* With Vicky */
+.d2 .bio{grid-template-columns:1fr 39%}
+.d2 .bio .portraitPrint{grid-column:2;border-radius:48% 48% 0 0}
+.d2 .bio .friendPrint{left:auto;right:6%;rotate:7deg}
+.d2 .roles,.d2 .consult,.d2 .correspondence,.d2 .pathway{background:var(--olive);color:var(--paper)}
+.d2 .roles small,.d2 .pathway .choices button[aria-pressed=true]{color:var(--paper)}
+.d2 .pathway .track span{background:var(--paper)}
+.d2 .stepView .exposure,.d2 .clockImage,.d2 .callIntro .exposure{border:10px solid var(--paper);rotate:-3deg;box-shadow:0 15px 34px #0f10081c}
+.d2 .stepView .exposure{animation:drop .8s}
+.d2 #gallery.album:not(.proofs) button{padding:10px;box-shadow:0 8px 32px #0f100820;rotate:-3deg}
+.d2 #gallery.album:not(.proofs) button:nth-child(even){rotate:3deg}
+.d2 .sign{font:48px f5}
+.d2 .postcards article{background:#c8b7a72e;padding:2vw;rotate:-2deg}
+.d2 .request :is(input,textarea,select){color-scheme:dark}
+.d2 .request option{color:var(--ink)}
+.d2 .helpTitle .exposure,.d2 .binding{border-radius:80% 80% 0 0;overflow:hidden}
+.d2 .book{background:var(--olive);color:var(--paper);padding:20px}
+.d2 .pad{background:var(--paper);color:var(--olive);rotate:2deg}
+.d2 .choices button{border:1px solid;padding:10px 18px;border-radius:40px}
+.d2 .choices button:after{display:none}
+.d2 .choices button[aria-pressed=true]{background:var(--olive);color:var(--paper)}
+.d2 .pathway .choices button[aria-pressed=true]{background:var(--paper);color:var(--olive)}
+/* Garden Invitation */
+.d3 .bio .portraitPrint,.d3 .clockImage,.d3 .stepView .exposure,.d3 .fan .exposure{border-radius:50vw 50vw 0 0;outline:1px solid var(--sage);outline-offset:7px}
+.d3 .bio .friendPrint{border-radius:50%}
+.d3 .bio article,.d3 .bio>small,.d3 .bio h1,.d3 .schedule,.d3 .planDesk,.d3 .callIntro{text-align:center}
+.d3 .agenda{text-align:left}
+.d3 .planDesk .choices{justify-content:center}
+.d3 .postcards,.d3 .pad,.d3 .book,.d3 .roles,.d3 .letterhead{outline:1px solid var(--sage);outline-offset:-12px}
+.d3 .postcards .exposure{border-radius:50vw}
+.d3 .leaf{outline:1px solid var(--sage);outline-offset:-12px}
+.d3 .helpTitle .exposure{border-radius:50vw}
+.d3 .inner .choices{color:var(--olive)}
+.d3 .correspondence{background:var(--wash)}
+.d3 #gallery.album:not(.proofs) button:is(:first-child,:nth-child(3)) img{border-radius:50vw 50vw 0 0}
+.d3 .callIntro .exposure{border-radius:50%}
+.d3 .request .cta,.d3 .letter .cta{background:var(--olive);color:var(--paper)}
+/* Afterglow */
+.d4 .bio .portraitPrint,.d4 .edgeLeft,.d4 .edgeRight{mask-image:linear-gradient(black 68%,transparent)}
+.d4 .bio .friendPrint{filter:sepia(.5);border-color:var(--brown)}
+.d4 .bio .choose,.d4 .postcards .choose{color:var(--sand)}
+.d4 .pathway .stepView{display:block;position:relative;padding:5vw;isolation:isolate}
+.d4 .stepView .exposure{position:absolute;inset:0;z-index:-1;height:100%;mask-image:linear-gradient(90deg,#0003,black);animation:spotlight 1.3s}
+.d4 .stepView article{max-width:44%;text-shadow:0 1px 8px var(--ink)}
+.d4 .album img{filter:grayscale(1);transition:filter .8s,scale .8s}
+.d4 .album button:hover img,.d4 .album button:focus img{filter:none}
+.d4 .postcards .exposure{opacity:.42;filter:sepia(.65);height:100%;top:0;rotate:0deg;width:36%;mask-image:linear-gradient(90deg,black,transparent)}
+.d4 .postcards .edgeRight{scale:-1 1}
+.d4 .helpTitle .exposure{height:20vw;mask-image:linear-gradient(0deg,transparent,black)}
+.d4 .letterhead{background:var(--brown);color:var(--paper)}
+.d4 .planDesk .fan img,.d4 .binding img{filter:sepia(.55)}
+.d4 .schedule{background:var(--wash)}
+.d4 .vows{background:linear-gradient(#0f1008ac,#0f1008ac),url(14.webp) center/cover}
+.d4 .intimate .exposure{filter:sepia(.4)}
+.d4 .pad{background:var(--brown)}
+.d4 .pad label{border-color:var(--sand)}
+/* Wedding Edition */
+.d5 .bio .friendPrint{display:none}
+.d5 .bio .portraitPrint{grid-row:2/4}
+.d5 .bio>small{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid}
+.d5 .bio article b{font:32px f4}
+.d5 .bio p:first-of-type:first-letter{float:left;font:62px/.9 f4;color:var(--amber);margin-right:8px}
+.d5 .roles,.d5 .albumTop,.d5 .vows,.d5 .consult{background:transparent}
+.d5 .albumTop{margin:0 5% 28px;padding-inline:0;border-bottom:4px double}
+.d5 .stepView .exposure{animation:press .85s}
+.d5 .pathway>div:first-child{text-align:left}
+.d5 .postcards article{border-block:1px solid;padding:32px 0}
+.d5 .edgeRight,.d5 .edgeLeft{rotate:none}
+.d5 .correspondence .letterhead{rotate:none;box-shadow:none;border:1px solid}
+.d5 .fan .exposure{border-width:2px}
+.d5 .planDesk{background:var(--sand)}
+.d5 .clockImage .exposure{animation:press .8s}
+.d5 .book{border:1px solid;box-shadow:none}
+.d5 .intimate .exposure{border-radius:0;transition:clip-path .8s}
+.d5 .intimate.outside .exposure{clip-path:inset(10%)}
+.d5 .pad{background:transparent;border:1px solid;border-top:5px double}
+.d5 .choices button[aria-pressed=true]{color:var(--amber)}
+@media(min-width:721px) and (max-width:1040px){
+.bio{padding-inline:6%;gap:14px 5%}
+.bio .portraitPrint{height:58vw}
+.inner:not(.services) .bio h1{font-size:7vw}
+.inner:not(.services) .choices{gap:14px}
+.inner:not(.services) .choices button{font-size:11px;letter-spacing:.05em}
+.d2 .choices button{padding:8px 10px}
+.inner:not(.services) h1{overflow-wrap:anywhere}
+.inner:not(.services) .sendTitle{align-items:center}
+.request{overflow-wrap:anywhere}
+.letterhead{align-self:start;margin-top:32px;position:sticky;top:28px}
+.inner:not(.services) :is(.consult,.planDesk,.intimate) h1{font-size:5.4vw!important}
+.help{grid-template-columns:36% 1fr;gap:6%;padding-inline:5%}
+.postcards{padding-inline:19%}
+}
+@media(max-width:720px){
+.inner:not(.services) main h1{font-size:12vw!important;overflow-wrap:normal;max-width:100%}
+.inner:not(.services) h3{font-size:32px}
+.inner:not(.services) .choices{gap:8px 14px}
+.inner:not(.services) .choices button{font-size:10px;letter-spacing:.055em}
+.d2 .choices button{padding:8px 9px}
+.inner:not(.services) .rows,.roles{display:block;padding:45px 7%}
+.inner:not(.services) :is(.roles,.rows) article+article{margin-top:28px}
+.inner:not(.services) .closing{padding:56px 7%}
+.bio,.d2 .bio,.d5 .bio{display:flex;flex-direction:column;align-items:stretch;padding:30px 7% 48px}
+.bio .portraitPrint,.d1 .bio .portraitPrint{height:96vw;margin:0;min-height:0}
+.bio .friendPrint{display:none}
+.pathway,.schedule,.vows,.intimate,.consult,.planDesk,.correspondence,.help{display:block;padding:38px 6% 50px}
+.pathway .choices{margin-top:32px}
+.pathway .track{margin-bottom:28px}
+.stepView{display:block}
+.stepView .exposure{height:58vw;margin-bottom:32px}
+.d4 .pathway .stepView{padding:40px 7%}
+.d4 .stepView .exposure{height:100%;opacity:.6}
+.d4 .stepView article{max-width:none}
+.process .feature{display:block}
+.process .feature img{height:82vw;margin-bottom:36px}
+.albumTop{display:block;padding:35px 6% 24px}
+.albumTop .choices{margin-top:20px}
+.inner:not(.services) #gallery.album{gap:20px 12px;grid-template-columns:1fr 1fr}
+.inner #gallery.album:not(.proofs) button:nth-child(n){grid-area:auto;width:100%}
+.inner #gallery.album:not(.proofs) button:nth-child(5){grid-column:1/-1}
+.inner #gallery.album.proofs{grid-template-columns:repeat(3,1fr)}
+.inner #gallery.album.proofs img{height:32vw}
+.album small{font-size:9px;letter-spacing:.04em}
+.postcards{padding:48px 7%;min-height:60vh}
+.postcards .exposure{opacity:.18}
+.d4 .postcards .exposure{opacity:.2}
+.postcards blockquote{font-size:8vw}
+.helpTitle{position:relative;top:0}
+.helpTitle label{margin:28px 0}
+.inner .helpTitle .exposure{height:27vw;margin-bottom:20px}
+.answerList summary{font-size:23px}
+.answerList [role=status]{margin-top:16px}
+.sendTitle{display:block;padding-bottom:24px}
+.sendTitle small{margin-top:16px}
+.letterhead{margin:34px 0;padding:34px 28px}
+.stamp{height:65px;width:52px}
+.request{overflow-wrap:anywhere}
+.inner .request form{grid-template-columns:1fr}
+.fan{height:58vw;margin:2vw 10vw 12vw}
+.planDesk p{min-height:auto}
+.schedule h1,.vows h1{margin-bottom:30px!important}
+.run{display:flex;flex-direction:column-reverse;gap:22px}
+.clockImage,.agenda{width:100%}
+.clockImage .exposure{height:48vw}
+.book{display:block}
+.binding{height:40vw}
+.leaf{padding:32px}
+.leaf article{min-height:218px}
+.leaf .turn{margin-top:10px}
+.intimate .exposure{aspect-ratio:2/1;margin:10px 3vw 44px}
+.microNote{padding:42px 7%}
+.callIntro .exposure{height:42vw;margin:20px 0 34px}
+.pad{padding:28px 22px}
+.pad label{font-size:21px}
+}
+@media(prefers-reduced-motion:no-preference){
+.bio .portraitPrint,.stepView .exposure,.album button:first-child,.edgeLeft,.helpTitle .exposure,.stamp,.fan .exposure:last-child,.clockImage .exposure,.binding .exposure,.intimate .exposure,.callIntro .exposure{view-transition-name:photograph}
+@supports(animation-timeline:view()){
+.roles article{animation:roleIn linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.bio .friendPrint{animation:driftNote linear both;animation-timeline:view()}
+}}
+@keyframes roleIn{from{translate:0 40px;opacity:0}}
+@keyframes driftNote{from{translate:0 18%}to{translate:0 -18%}}
+@media(min-width:981px){
+.d4 .help{grid-template-columns:1fr 34%;background:radial-gradient(ellipse at top right,#6b5a3e42,transparent 59%)}
+.d4 .helpTitle{grid-column:2;grid-row:1}
+.d4 .answerList{grid-area:1/1}
+.d4 .helpTitle .exposure{height:23vw}
+.d4 .correspondence{grid-template-columns:1.1fr 1fr}
+.d4 .request{grid-column:1;grid-row:2}
+.d4 .letterhead{grid-column:2;rotate:5deg}
+.d4 .planDesk{grid-template-columns:1fr 45%;background:radial-gradient(ellipse at 80% 50%,#6b5a3e66,transparent 55%)}
+.d4 .fan{grid-column:2;grid-row:1}
+.d4 .fan .exposure{border-color:var(--brown)}
+.d4 .run{display:block;isolation:isolate}
+.d4 .schedule{padding:6vw 8%;isolation:isolate}
+.d4 .agenda{width:46%}
+.d4 .clockImage{position:absolute;inset:0 0 0 32%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0002 30%,black)}
+.d4 .clockImage .exposure{height:100%;animation:spotlight .95s}
+.d4 .intimate{display:block;text-align:center;padding-inline:25%;isolation:isolate}
+.d4 .intimate .exposure{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;outline:0;z-index:-1;opacity:.28}
+.d4 .intimate p{margin-inline:auto}
+.d4 .intimate label{text-align:left}
+.d5 .help{display:block;padding-top:2vw}
+.d5 .helpTitle{position:relative;top:0;display:grid;grid-template-columns:1fr 35%;align-items:center;gap:2vw;border-bottom:4px double;padding-bottom:2vw}
+.d5 .helpTitle label{margin:0}
+.d5 .helpTitle .exposure{display:none}
+.d5 .answerList{margin-top:2vw;padding-left:25%;position:relative}
+.d5 .answerList .choices{position:absolute;left:0;top:0;display:grid;gap:15px}
+.d5 .answerList .choices button{text-align:left;font-size:15px}
+.d5 .pathway{display:grid;grid-template-columns:28% 1fr;gap:3vw;padding:4vw}
+.d5 .pathway>div:first-child{grid-column:1/-1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;border-bottom:4px double;padding-bottom:2vw}
+.d5 .pathway .track{display:none}
+.d5 .pathway .choices{display:grid;align-content:start;gap:24px;justify-content:stretch;margin:0}
+.d5 .pathway .choices button{text-align:left;font:2.3vw f3;letter-spacing:0;border-bottom:1px solid}
+.d5 .stepView{grid-template-columns:1fr 44%}
+.d5 .stepView h2{font-size:4.3vw}
+.d5 .album:not(.proofs){grid-template-columns:1fr 1fr 1fr 1fr!important}
+.inner.d5 #gallery.album:not(.proofs) button:nth-child(n){grid-area:auto;width:auto}
+.inner.d5 #gallery.album:not(.proofs) button:nth-child(2){grid-column:2/4}
+.inner.d5 #gallery.album:not(.proofs) button:nth-child(4){grid-column:1/3}
+.inner.d5 #gallery.album:not(.proofs) button:nth-child(5){grid-column:3/5}
+.d5 .vows{display:grid;grid-template-columns:32% 1fr;text-align:left;gap:2vw;align-items:center;padding:5vw}
+.d5 .vows>small{align-self:end}
+.d5 .vows h1{font-size:5.6vw!important;align-self:center}
+.d5 .vows .letter{align-self:start}
+.d5 .book{grid-area:1/2/4/3;grid-template-columns:42% 58%}
+.d5 .leaf{padding:4vw 3vw}
+.d5 .consult{grid-template-columns:1fr 42%}
+.d5 .callIntro{grid-column:2;grid-row:1}
+.d5 .callIntro h1{font-size:5.4vw!important}
+.d5 .pad{grid-column:1;grid-row:1}
+.d5 .pad label{font-size:2.2vw}
+}
+
+.bio ul{padding-left:1.2em;text-align:left;margin:0 0 1em}.bio li+li{margin-top:.75em}.bio p a{text-decoration:underline}

@@ -366,14 +366,14 @@ if($('form')){
   try{
    const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':receipt},body,signal:AbortSignal.timeout(16000)})
    if(response.ok){
-    const {id}=await response.json()
+    const {id,test}=await response.json()
     if(id!==receipt)throw Error('Unconfirmed')
     receipt=crypto.randomUUID()
     form.reset()
     lock(false)
     form.dispatchEvent(new Event('input'))
-    status.textContent='Thank you. Your inquiry reached Finch & Folio. Confirmation '+id.slice(0,8).toUpperCase()+'. Your date is not yet reserved.'
-   }else status.textContent=response.status===422?'Choose today or a future wedding date, or leave the date blank.':response.status===429?'Too many attempts. Try again in ten minutes or call Vicky.':response.status===400?'Check your names, email and date, then try again.':'Couldn’t send. Try again or use the contact details above.'
+    status.textContent=test?'Test email sent. Check your inbox for the verification code.':'Thank you. Your inquiry was sent. Confirmation '+id.slice(0,8).toUpperCase()+'. Your date is not yet reserved.'
+   }else status.textContent=response.status===422?'Choose today or a future wedding date, or leave the date blank.':response.status===429?'Too many attempts. Try again in one minute or call Vicky.':response.status===400?'Check your names, email and date, then try again.':'Send not confirmed. Try again or use the contact details above.'
   }catch{status.textContent='Delivery unconfirmed. Retry with the same details or call Vicky.'}
   finally{lock(false);status.focus()}
  }

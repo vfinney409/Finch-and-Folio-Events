@@ -1,67 +1,66 @@
-import {DatabaseSync} from 'node:sqlite'
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import nodemailer from 'nodemailer'
 import worker from './dist/server/index.js'
 
-const db=new DatabaseSync(':memory:')
-for(const name of ['0000_inbox','0001_notifications'])db.exec(readFileSync('drizzle/'+name+'.sql','utf8'))
-const DB={
- prepare(sql){return {bind(...args){const stmt=db.prepare(sql);return {
-  all:()=>({results:stmt.all(...args)}),first:()=>stmt.get(...args),run:()=>({success:true,...stmt.run(...args)})
- }}}},
- batch:stmts=>stmts.map(s=>s.all())
-}
-const env={DB,RESEND_API_KEY:'offline-only',MAIL_FROM:'forms@example.invalid'}
-const fields={Names:'Avery and Morgan',Email:'qa@example.invalid',Location:'Topeka',Date:'2030-05-01',Service:'Planning consultation',Plans:'Please help us set a budget.',Website:''}
+const owner='victoria.finney91@gmail.com'
+const env={INQUIRY_LIMIT:{limit:async()=>({success:true})},RESEND_API_KEY:'offline-only',MAIL_FROM:'forms@example.invalid'}
 const origin='https://example.invalid'
-const submit=(id,changes={})=>worker.fetch(new Request(origin+'/api/inquiries',{method:'POST',
- headers:{origin,'content-type':'application/json','idempotency-key':id},body:JSON.stringify({...fields,...changes})}),env)
-const folder='.test-inbox'
-mkdirSync(folder,{recursive:true})
-const sink=nodemailer.createTransport({streamTransport:true,buffer:true})
-const captured=[]
-let attempts=0,fail=false
-// Replace the entire external transport before any request. Never forward mail.
+const fields={Names:'Avery and Morgan',Email:'qa@example.invalid',Location:'Topeka',Date:'2030-05-01',Service:'Planning consultation',Plans:'Please help us set a budget.',Website:''}
+const submit=(id=crypto.randomUUID(),changes={},override={})=>worker.fetch(new Request(origin+'/api/inquiries',{method:'POST',
+ headers:{origin,'content-type':'application/json','idempotency-key':id},body:JSON.stringify({...fields,...changes})}),{...env,...override})
+const accepted=new Map()
+const keys=[]
+let fail=0, transient=false
 globalThis.fetch=async(url,options)=>{
  assert.equal(url,'https://api.resend.com/emails')
  const msg=JSON.parse(options.body)
- attempts++
- if(fail)return new Response(null,{status:403})
- if(attempts===1)return new Response(null,{status:503})
- const file=await sink.sendMail({from:msg.from,to:msg.to,replyTo:msg.reply_to,subject:msg.subject,text:msg.text})
- writeFileSync(folder+'/'+captured.length+'.eml',file.message)
- captured.push(msg)
- return Response.json({id:'mock-'+attempts})
+ const key=options.headers['Idempotency-Key']
+ keys.push(key)
+ assert.deepEqual(msg.to,[owner])
+ if(fail)return new Response(null,{status:fail})
+ if(transient){transient=false;return new Response(null,{status:503})}
+ if(!accepted.has(key))accepted.set(key,msg)
+ return Response.json({id:'mock-'+key})
 }
-assert.equal((await submit(crypto.randomUUID())).status,201)
-assert.equal(attempts,0)
-assert.equal((await submit(crypto.randomUUID(),{Email:'victoria.finney91@gmail.com'})).status,201)
-assert.equal(attempts,2)
-assert.deepEqual(captured[0].to,['victoria.finney91@gmail.com'])
-const mail=readFileSync(folder+'/0.eml','utf8')
-assert.doesNotMatch(mail,/Please help us set a budget/)
-const code=mail.match(/Delivery verification code: ([a-f0-9]{20})/)[1]
+assert.equal((await submit()).status,503)
+assert.equal((await submit(undefined,{}, {RESEND_API_KEY:''})).status,503)
+assert.equal(keys.length,0)
+const testId=crypto.randomUUID()
+let r=await submit(testId,{Email:owner})
+assert.equal(r.status,201)
+assert.deepEqual(await r.json(),{id:testId,test:true})
+const test=accepted.get('inquiry/'+testId)
+assert.match(test.subject,/Delivery test/)
+assert.doesNotMatch(test.text,/Please help us/)
+assert.equal(test.reply_to,undefined)
+const code=test.text.match(/Delivery verification code: ([a-f0-9]{20})/)[1]
 env.MAIL_RECEIPT_CODE='wrong'
-await submit(crypto.randomUUID())
-assert.equal(captured.length,1)
+assert.equal((await submit()).status,503)
 env.MAIL_RECEIPT_CODE=code
 const id=crypto.randomUUID()
-await submit(id)
-assert.equal(captured.length,2)
-assert.equal(captured[1].reply_to,fields.Email)
-assert.equal(captured[1].to[0],'victoria.finney91@gmail.com')
-assert(!captured[1].text.includes(code))
-await submit(id)
-assert.equal(captured.length,2)
-assert.equal((await submit(crypto.randomUUID(),{Website:'spam'})).status,400)
-assert.equal(captured.length,2)
-fail=true
+transient=true
+r=await submit(id)
+assert.equal(r.status,201)
+assert.deepEqual(await r.json(),{id,test:false})
+assert.deepEqual(keys.slice(-2),['inquiry/'+id,'inquiry/'+id])
+const sent=accepted.get('inquiry/'+id)
+assert.equal(sent.reply_to,fields.Email)
+assert.ok(sent.text.includes(fields.Plans))
+assert.ok(!sent.text.includes(code))
+assert.equal((await submit(id)).status,201)
+assert.equal(accepted.size,2)
+const calls=keys.length
+assert.equal((await submit(undefined,{Website:'spam'})).status,400)
+assert.equal((await submit(undefined,{Date:'2000-01-01'})).status,422)
+assert.equal((await submit(undefined,{}, {INQUIRY_LIMIT:{limit:async()=>({success:false})}})).status,429)
+assert.equal(keys.length,calls)
 const pending=crypto.randomUUID()
+fail=403
+assert.equal((await submit(pending)).status,503)
+assert.ok(!accepted.has('inquiry/'+pending))
+fail=503
+assert.equal((await submit(pending)).status,503)
+assert.deepEqual(keys.slice(-2),['inquiry/'+pending,'inquiry/'+pending])
+fail=0
 assert.equal((await submit(pending)).status,201)
-assert.equal(db.prepare('SELECT notification_state FROM inquiries WHERE id=?').get(pending).notification_state,'pending')
-fail=false
-await submit(pending)
-assert.equal(captured.length,3)
-assert.equal(db.prepare('SELECT notification_state FROM inquiries WHERE id=?').get(pending).notification_state,'accepted')
-console.log('PASS: local inbox, live gate, invalid code, reply address, transient retry, duplicate, spam, outage recovery. No external sends.')
+assert.ok(accepted.has('inquiry/'+pending))
+console.log('PASS: email-only send, fixed owner, reply address, setup test, outage, same-key retry, spam and rate limit. No external messages sent.')

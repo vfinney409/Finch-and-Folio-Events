@@ -3,12 +3,11 @@ const services=['Help me decide','Full wedding planning','Day-of coordination','
 const lengths={Names:150,Email:254,Location:200,Date:10,Service:60,Plans:3000,Website:0}
 const reply=(status,data={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
 
-async function receive(request,env,url,ctx){
- const db=env.DB
+async function receive(request,env,url){
  if(request.method!=='POST')return reply(405)
  if(request.headers.get('origin')!==url.origin||request.headers.get('content-type')!=='application/json')return reply(403)
  const id=request.headers.get('idempotency-key')
- if(!/^[a-f0-9-]{36}$/.test(id))return reply(400)
+ if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id))return reply(400)
  const length=Number(request.headers.get('content-length'))
  if(length>22000)return reply(413)
  let data
@@ -34,29 +33,15 @@ async function receive(request,env,url,ctx){
    if(data.Date<new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date()))return reply(422)
   }
  }catch{return reply(400)}
- const now=Math.floor(Date.now()/1000)
- const ip=request.headers.get('CF-Connecting-IP')||data.Email.toLowerCase()
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip+':'+Math.floor(now/600)))
- const bucket=btoa(String.fromCharCode(...new Uint8Array(digest)))
- const [,limit]=await db.batch([
-  db.prepare('DELETE FROM inquiry_limits WHERE expires < ?').bind(now),
-  db.prepare('INSERT INTO inquiry_limits VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,now+600)
- ])
- if(limit.results[0].attempts>8)return reply(429)
- const {Names,Email,Date:date,Location,Service,Plans}=data
- const mode=await notificationMode(env,Email)
- const result=await db.prepare('INSERT INTO inquiries(id,names,email,wedding_date,location,service,plans,notification_state) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(id,Names,Email,date,Location,Service,Plans,mode).run()
- if(!result.success)return reply(503)
- if(mode!=='off'){
-  const task=notify(env,id,mode).catch(()=>console.error('Inquiry notification pending'))
-  if(ctx?.waitUntil)ctx.waitUntil(task)
-  else await task
- }
- return reply(201,{id})
+ const key=request.headers.get('CF-Connecting-IP')||'unknown'
+ const {success}=await env.INQUIRY_LIMIT.limit({key})
+ if(!success)return reply(429)
+ const result=await emailInquiry(env,id,data)
+ return result?reply(201,{id,...result}):reply(503)
 }
 
 export default {
- async fetch(request,env,ctx){
+ async fetch(request,env){
   const url=new URL(request.url)
   const path=url.pathname.replace(/\/$/,'')||'/'
   // Preserve bookmarks from all five review options.
@@ -66,7 +51,7 @@ export default {
    return Response.redirect(url.href,302)
   }
   if(path==='/api/inquiries'){
-   try{return await receive(request,env,url,ctx)}catch{return reply(503)}
+   try{return await receive(request,env,url)}catch{return reply(503)}
   }
   if(!['GET','HEAD'].includes(request.method))return reply(405)
   const file=files[path]

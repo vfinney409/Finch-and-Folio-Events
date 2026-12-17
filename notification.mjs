@@ -1,68 +1,41 @@
 const owner='victoria.finney91@gmail.com'
 const mailbox=/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
 
-// A code sent only to the test mailbox unlocks delivery for this sender.
 async function receiptCode(env){
  const bytes=new TextEncoder().encode(JSON.stringify([env.RESEND_API_KEY,env.MAIL_FROM,owner]))
  const hash=await crypto.subtle.digest('SHA-256',bytes)
  return Array.from(new Uint8Array(hash).slice(0,10),v=>v.toString(16).padStart(2,'0')).join('')
 }
 
-async function notificationMode(env,email){
- if(!env.RESEND_API_KEY||!mailbox.test(env.MAIL_FROM))return 'off'
- if(env.MAIL_RECEIPT_CODE&&env.MAIL_RECEIPT_CODE===await receiptCode(env))return 'pending'
- return email.toLowerCase()===owner?'test':'off'
-}
-
-async function sendOne(env,row){
- const test=row.notification_state==='test'
- const ref=row.id.slice(0,8).toUpperCase()
+async function emailInquiry(env,id,data){
+ if(!env.RESEND_API_KEY||!mailbox.test(env.MAIL_FROM))return null
+ const code=await receiptCode(env)
+ const test=env.MAIL_RECEIPT_CODE!==code
+ if(test&&data.Email.toLowerCase()!==owner)return null
+ const ref=id.slice(0,8).toUpperCase()
  const message={
   from:'Finch & Folio Events <'+env.MAIL_FROM+'>',
   to:[owner],
-  subject:(test?'[Delivery test] ':'')+'Wedding inquiry '+ref+' · '+row.service,
-  text:test?'Delivery verification code: '+await receiptCode(env):[
-   'Inquiry '+ref,
-   'Received '+row.received_at+' UTC',
-   'Service: '+row.service,
-   'Names: '+row.names,
-   'Email: '+row.email,
-   'Wedding date: '+(row.wedding_date||'Undecided'),
-   'Location: '+(row.location||'Undecided'),
-   '',
-   'Message from the couple:',
-   row.plans||'(No additional notes)',
-   ...(test?['','Delivery verification code: '+await receiptCode(env)]:[])
+  subject:test?'[Delivery test] Finch & Folio':'Wedding inquiry '+ref+' - '+data.Service,
+  text:test?'Delivery verification code: '+code:[
+   'Inquiry '+ref,'Service: '+data.Service,'Names: '+data.Names,'Email: '+data.Email,
+   'Wedding date: '+(data.Date||'Undecided'),'Location: '+(data.Location||'Undecided'),
+   '', 'Message from the couple:',data.Plans||'(No additional notes)'
   ].join('\n')
  }
- if(!test)message.reply_to=row.email
- for(let attempt=0;attempt<3;attempt++){
-  if(attempt)await new Promise(resolve=>setTimeout(resolve,attempt*1000))
+ if(!test)message.reply_to=data.Email
+ for(let attempt=0;attempt<2;attempt++){
   try{
    const response=await fetch('https://api.resend.com/emails',{
-    method:'POST',redirect:'error',signal:AbortSignal.timeout(6000),
-    headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inquiry/'+row.id},
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(5500),
+    headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inquiry/'+id},
     body:JSON.stringify(message)
    })
    if(response.ok){
-    const {id}=await response.json()
-    if(!id)continue
-    await env.DB.prepare("UPDATE inquiries SET notification_state='accepted',notification_id=? WHERE id=?").bind(id,row.id).run()
-    return
-   }
-   if(response.status<500&&![409,429].includes(response.status))break
-  }catch{ /* A timeout can follow acceptance. Always retry with the same key. */ }
+    const {id:messageId}=await response.json()
+    if(typeof messageId==='string'&&messageId)return {test}
+   }else if(response.status<500&&response.status!==409)break
+  }catch{ /* The provider may have accepted the first attempt. Retry with the same key. */ }
  }
- console.error('Email unconfirmed for inquiry '+ref)
-}
-
-async function notify(env,id,mode){
- // Read saved data, never use a retry payload to compose a different message.
- const current=await env.DB.prepare("SELECT * FROM inquiries WHERE id=? AND notification_state=? AND received_at > datetime('now','-23 hours')").bind(id,mode).first()
- const jobs=current?[sendOne(env,current)]:[]
- if(mode==='pending'){
-  const retry=await env.DB.prepare("SELECT * FROM inquiries WHERE notification_state='pending' AND id<>? AND received_at BETWEEN datetime('now','-23 hours') AND datetime('now','-1 minute') ORDER BY received_at LIMIT 1").bind(id).first()
-  if(retry)jobs.push(sendOne(env,retry))
- }
- await Promise.all(jobs)
+ return null
 }

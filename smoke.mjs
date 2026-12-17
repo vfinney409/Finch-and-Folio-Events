@@ -1,16 +1,26 @@
 import {createServer} from 'node:http'
-import {readFileSync} from 'node:fs'
-import {DatabaseSync} from 'node:sqlite'
+import {mkdirSync} from 'node:fs'
 import {chromium} from 'playwright'
 import worker from './dist/server/index.js'
 import assert from 'node:assert/strict'
-const db=new DatabaseSync(':memory:')
-db.exec(readFileSync('drizzle/0000_inbox.sql','utf8'))
-db.exec(readFileSync('drizzle/0001_notifications.sql','utf8'))
-const DB={prepare(sql){return {bind(...args){return {run(){db.prepare(sql).run(...args);return {success:true}},all(){return {results:db.prepare(sql).all(...args)}}}}}},batch:stmts=>stmts.map(s=>s.all())}
+mkdirSync('.test-inbox',{recursive:true})
+const accepted=new Map()
+let mailFails=false
+const env={INQUIRY_LIMIT:{limit:async()=>({success:true})},RESEND_API_KEY:'offline-only',MAIL_FROM:'forms@example.invalid'}
+const owner='victoria.finney91@gmail.com'
+const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([env.RESEND_API_KEY,env.MAIL_FROM,owner])))
+env.MAIL_RECEIPT_CODE=Buffer.from(hash).subarray(0,10).toString('hex')
+globalThis.fetch=async(url,options)=>{
+ assert.equal(url,'https://api.resend.com/emails')
+ if(mailFails)return new Response(null,{status:403})
+ const message=JSON.parse(options.body)
+ assert.deepEqual(message.to,[owner])
+ accepted.set(options.headers['Idempotency-Key'],message)
+ return Response.json({id:'mock-email'})
+}
 const origin='http://127.0.0.1:4791'
 const server=createServer(async(req,res)=>{
- const r=await worker.fetch(new Request(origin+req.url,{method:req.method,headers:req.headers,body:req.method==='POST'?req:undefined,duplex:'half'}),{DB})
+ const r=await worker.fetch(new Request(origin+req.url,{method:req.method,headers:req.headers,body:req.method==='POST'?req:undefined,duplex:'half'}),env)
  res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()))
 }).listen(4791,'127.0.0.1')
 const browser=await chromium.launch({channel:'chrome'})
@@ -47,11 +57,22 @@ try{
    if(key==='inquire'){
     await p.fill('[name=Names]','QA')
     await p.fill('[name=Email]','qa@example.invalid')
+    if(width===390){
+     mailFails=true
+     await p.click('form button')
+     await p.getByText(/Send not confirmed/).waitFor()
+     assert.equal(await p.locator('[name=Names]').inputValue(),'QA')
+     assert.equal(accepted.size,0)
+     mailFails=false
+    }
     await p.click('form button')
     await p.getByText(/Confirmation/).waitFor()
+    assert.equal(await p.locator('[name=Names]').inputValue(),'')
    }
   }
   await p.close()
  }
- assert.equal(db.prepare('select count(*) n from inquiries').get().n,3)
+ assert.equal(accepted.size,3)
+ for(const message of accepted.values())assert.equal(message.reply_to,'qa@example.invalid')
+ console.log('PASS: browser checks at 3 widths; failure retained form fields; email acceptance cleared fields.')
 }finally{await browser.close();server.close()}

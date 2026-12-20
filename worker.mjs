@@ -1,4 +1,4 @@
-const mime={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',webp:'image/webp',png:'image/png',woff2:'font/woff2',txt:'text/plain; charset=utf-8'}
+const mime={xml:'application/xml; charset=utf-8',html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',webp:'image/webp',png:'image/png',woff2:'font/woff2',txt:'text/plain; charset=utf-8'}
 const services=['Help me decide','Full wedding planning','Day-of coordination','Custom ceremony','Micro-officiating','Planning consultation']
 const lengths={Names:150,Email:254,Location:200,Date:10,Service:60,Plans:3000,Website:0}
 const reply=(status,data={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
@@ -54,11 +54,12 @@ export default {
    try{return await receive(request,env,url)}catch{return reply(503)}
   }
   if(!['GET','HEAD'].includes(request.method))return reply(405)
-  const file=files[path]
+  const file=Object.hasOwn(files,path)?files[path]:null
   const [type,base64]=file||files['/404.html']
   const headers={'Content-Type':mime[type],'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin',
    'Cache-Control':['webp','png','woff2'].includes(type)?'public,max-age=86400':'no-cache',
    'Content-Security-Policy':"img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'"}
+  if(type==='html' && url.hostname!=='www.finchandfolioevents.com')headers['X-Robots-Tag']='noindex'
   return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(base64),c=>c.charCodeAt(0)),{status:file?200:404,headers})
  }
 }

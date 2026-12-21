@@ -1,0 +1,39 @@
+name: Deploy Finch and Folio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finch-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main' && github.repository == 'vfinney409/Finch-and-Folio-Events'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Check Worker bundle
+        run: npm run deploy -- --dry-run
+      - name: Deploy to Vicky's Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: '099fe47f12a28da0dd924a20b5333b78'
+          CLOUDFLARE_API_TOKEN: ${{ secrets.FINCH_WORKER_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add FINCH_WORKER_DEPLOY_TOKEN in repository Actions secrets, then rerun this workflow on main."
+            exit 1
+          fi
+          npm run deploy

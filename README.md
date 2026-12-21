@@ -1,28 +1,14 @@
 # Finch & Folio Events
 
-Local development → GitHub main → Cloudflare Workers Builds.
+Local development → GitHub main → GitHub Actions → Cloudflare Workers.
 
 The site uses HTML, CSS and vanilla JavaScript in web/. A Cloudflare Worker serves the bundled files and sends inquiries to Vicky by email through Resend. No database is required. No external site builder or separate web server is required.
 
-## One-time setup for Vicky
+## Automatic deployment
 
-Use the Cloudflare account that manages finchandfolioevents.com. Leave DNS unchanged until the Worker and form pass testing.
+Push to main in vfinney409/Finch-and-Folio-Events. GitHub Actions runs tests and a Wrangler dry run before deploying finch-and-folio-events to Cloudflare. Follow the [deployment workflow](https://github.com/vfinney409/Finch-and-Folio-Events/actions/workflows/deploy.yml) for results. Leave Cloudflare Workers Builds disconnected to avoid duplicate deployments.
 
-1. In [Cloudflare](https://dash.cloudflare.com), open Workers & Pages → Create application → GitHub. Authorize only **vfinney409/Finch-and-Folio-Events**. If the Worker already exists, open its Settings → Build → Connect.
-2. Configure [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) with these values.
-
-| Setting | Value |
-| --- | --- |
-| Worker name | finch-and-folio-events |
-| Production branch | main |
-| Automatic production deployments | Enabled |
-| Non-production branch builds | Disabled |
-| Root directory | Repository root (default) |
-| Build command | npm run build |
-| Deploy command | npm run deploy |
-| Build variable NODE_VERSION | 24 |
-
-3. Click **Deploy**. Use the `workers.dev` address for your first test. The form won't confirm a send until you finish email setup. Leave the domain settings unchanged until the form passes.
+Renew the Workers Edit token before December 21, 2027 and update the FINCH_WORKER_DEPLOY_TOKEN repository Actions secret. Keep email credentials in the Worker.
 
 ## Enable inquiry emails before launch
 
@@ -34,10 +20,10 @@ Use the Cloudflare account that manages finchandfolioevents.com. Leave DNS uncha
 
 ## Connect the domain
 
-1. Save a copy of the existing DNS records. Once testing passes, remove only conflicting web CNAME records for the exact hostnames being connected. Preserve mail and verification records.
+1. Save a copy of the existing DNS records. Once testing passes, remove only conflicting web A or CNAME records for the exact hostnames being connected. Preserve mail and verification records.
 2. Open the Worker → Settings → Domains & Routes → Add → Custom Domain. Add finchandfolioevents.com and www.finchandfolioevents.com separately. Cloudflare manages DNS and TLS for these domains. Do not create a manual CNAME to workers.dev.
 3. Check both HTTPS addresses after certificates activate. Verify the inquiry form again. If either hostname is already attached to another project, confirm the old hosting assignment before disconnecting it.
-4. After the next push to main, check the Worker’s Builds history for the matching GitHub commit and verify the change on the live domain. A failed build needs investigation before assuming the live site changed.
+4. After the next push to main, check GitHub Actions for the matching GitHub commit and verify the change on the live domain. A failed build needs investigation before assuming the live site changed.
 
 ## Local development
 
